@@ -98,7 +98,7 @@ function resourceCondition(request: Request, resource: Resource | null): number 
 
 function fileHeaders(object: R2Object, includeContent: boolean): Headers {
   const headers = new Headers({ ETag: object.httpEtag, 'Last-Modified': object.uploaded.toUTCString(),
-    'Cache-Control': 'private, no-cache', 'Accept-Ranges': 'bytes' });
+    'Cache-Control': 'private, no-cache, no-transform', 'Accept-Ranges': 'bytes' });
   if (includeContent) {
     headers.set('Content-Type', object.httpMetadata?.contentType || 'application/octet-stream');
     headers.set('Content-Length', object.size.toString());
@@ -109,7 +109,7 @@ function fileHeaders(object: R2Object, includeContent: boolean): Headers {
 }
 
 function directoryHeaders(): Headers {
-  return new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-cache' });
+  return new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-cache, no-transform' });
 }
 
 async function handleHead(request: Request, bucket: R2Bucket): Promise<Response> {
